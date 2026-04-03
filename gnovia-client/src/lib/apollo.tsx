@@ -85,13 +85,13 @@ export function ApolloWrapper({ children }: ApolloWrapperProps) {
             fields: {
               destinations: {
                 keyArgs: ['filter', 'sort'],
-                merge(existing, incoming) {
+                merge(_existing, incoming) {
                   return incoming;
                 },
               },
               countries: {
                 keyArgs: ['filter', 'sort'],
-                merge(existing, incoming) {
+                merge(_existing, incoming) {
                   return incoming;
                 },
               },
