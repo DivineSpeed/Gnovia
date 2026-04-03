@@ -8,11 +8,15 @@
   ],
   "routes": [
     {
-      "src": "/api/(.*)",
+      "src": "/graphql",
       "dest": "/api/index.ts"
     },
     {
-      "src": "/graphql",
+      "src": "/health",
+      "dest": "/api/index.ts"
+    },
+    {
+      "src": "/api/(.*)",
       "dest": "/api/index.ts"
     }
   ]

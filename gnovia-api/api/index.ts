@@ -14,7 +14,17 @@ import { createComplexityLimitRule } from 'graphql-validation-complexity';
 
 const app = express();
 
-app.use(cors());
+// CORS — allow all origins (or restrict to your frontend domain)
+app.use(cors({
+  origin: true,
+  credentials: true,
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+
+// Handle preflight requests
+app.options('*', cors());
+
 app.use(express.json());
 
 let serverStarted = false;
@@ -42,7 +52,7 @@ async function ensureStarted() {
   await apolloServer.start();
 
   app.use(
-    '/api/graphql',
+    '/graphql',
     expressMiddleware(apolloServer, {
       context: async ({ req }): Promise<GraphQLContext> => {
         const user = await authenticateRequest(req.headers.authorization);
@@ -56,7 +66,7 @@ async function ensureStarted() {
     }),
   );
 
-  app.get('/api/health', (_req, res) => {
+  app.get('/health', (_req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
   });
 
