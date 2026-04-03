@@ -35,7 +35,7 @@
     "graphql-validation-complexity": "^0.4.2",
     "graphql-ws": "^6.0.8",
     "jsonwebtoken": "^9.0.3",
-    "jwks-rsa": "^4.0.1",
+    "jwks-rsa": "^3.2.2",
     "mongoose": "^8.9.5",
     "ws": "^8.20.0",
     "zod": "^3.24.1"
