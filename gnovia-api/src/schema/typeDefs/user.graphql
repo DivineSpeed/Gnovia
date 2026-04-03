@@ -1,0 +1,52 @@
+type User {
+  id: ID!
+  auth0Id: String!
+  email: String!
+  displayName: String
+  avatarUrl: String
+  role: UserRole!
+  preferences: UserPreference
+  favorites: [Destination!]!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type UserPreference {
+  id: ID!
+  travelStyle: TravelStyle
+  budgetRange: BudgetRange
+  preferredClimate: PreferredClimate
+  interests: [Category!]!
+  dietaryRestrictions: [String!]!
+}
+
+type FavoriteToggleResult {
+  isFavorited: Boolean!
+  destination: Destination!
+}
+
+# ── Inputs ──
+input UpdateProfileInput {
+  displayName: String
+  avatarUrl: String
+}
+
+input UpdatePreferencesInput {
+  travelStyle: TravelStyle
+  budgetRange: BudgetRange
+  preferredClimate: PreferredClimate
+  interestIds: [ID!]
+  dietaryRestrictions: [String!]
+}
+
+# ── Queries ──
+extend type Query {
+  me: User! @auth(requires: USER)
+}
+
+# ── Mutations ──
+extend type Mutation {
+  updateProfile(input: UpdateProfileInput!): User! @auth(requires: USER)
+  updatePreferences(input: UpdatePreferencesInput!): UserPreference! @auth(requires: USER)
+  toggleFavorite(destinationId: ID!): FavoriteToggleResult! @auth(requires: USER)
+}

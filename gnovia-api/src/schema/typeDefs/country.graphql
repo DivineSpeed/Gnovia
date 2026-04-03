@@ -1,0 +1,58 @@
+type Country {
+  id: ID!
+  name: String!
+  code: String!
+  alpha2Code: String!
+  region: String!
+  subregion: String
+  flagUrl: String
+  capital: String
+  languages: [String!]!
+  currencies: [String!]!
+  population: Int
+  riskLevel: RiskLevel!
+  destinations: [Destination!]!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+# ── Connection ──
+type CountryConnection {
+  edges: [CountryEdge!]!
+  pageInfo: PageInfo!
+}
+
+type CountryEdge {
+  cursor: String!
+  node: Country!
+}
+
+# ── Filters & Sorting ──
+input CountryFilter {
+  search: String
+  region: String
+  subregion: String
+  riskLevel: RiskLevel
+}
+
+enum CountrySortField {
+  NAME
+  POPULATION
+  RISK_LEVEL
+}
+
+input CountrySortInput {
+  field: CountrySortField!
+  direction: SortDirection!
+}
+
+# ── Queries ──
+extend type Query {
+  countries(
+    filter: CountryFilter
+    pagination: PaginationInput
+    sort: CountrySortInput
+  ): CountryConnection!
+
+  country(id: ID, code: String): Country
+}

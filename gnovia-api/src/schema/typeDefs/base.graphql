@@ -1,0 +1,135 @@
+# ── Custom Scalars ──
+scalar DateTime
+
+# ── Root Types (extended by domain files) ──
+type Query {
+  _: Boolean
+}
+
+type Mutation {
+  _: Boolean
+}
+
+type Subscription {
+  _: Boolean
+}
+
+# ── Directive Definitions (enforced in Phase 2) ──
+directive @auth(requires: UserRole = USER) on FIELD_DEFINITION
+
+# ── Shared Enums ──
+enum SortDirection {
+  ASC
+  DESC
+}
+
+enum RiskLevel {
+  LOW
+  MODERATE
+  HIGH
+  CRITICAL
+}
+
+enum Climate {
+  TROPICAL
+  DRY
+  TEMPERATE
+  CONTINENTAL
+  POLAR
+}
+
+enum ActivityType {
+  OUTDOOR
+  INDOOR
+  BOTH
+}
+
+enum WeatherCondition {
+  CLEAR
+  CLOUDS
+  RAIN
+  DRIZZLE
+  THUNDERSTORM
+  SNOW
+  MIST
+  FOG
+}
+
+enum WeatherSuitability {
+  GREAT
+  GOOD
+  FAIR
+  POOR
+}
+
+enum TripStatus {
+  PLANNING
+  UPCOMING
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum TransportMode {
+  FLIGHT
+  TRAIN
+  BUS
+  CAR
+  FERRY
+  OTHER
+}
+
+enum ItineraryActivityStatus {
+  PLANNED
+  CONFIRMED
+  SKIPPED
+}
+
+enum TravelStyle {
+  ADVENTURE
+  RELAX
+  CULTURE
+  MIXED
+}
+
+enum BudgetRange {
+  BUDGET
+  MODERATE
+  LUXURY
+}
+
+enum PreferredClimate {
+  TROPICAL
+  DRY
+  TEMPERATE
+  CONTINENTAL
+  POLAR
+  ANY
+}
+
+enum RiskAlertType {
+  HEALTH
+  SAFETY
+  NATURAL
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+# ── Pagination ──
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+  totalCount: Int!
+}
+
+input PaginationInput {
+  first: Int
+  after: String
+  last: Int
+  before: String
+}

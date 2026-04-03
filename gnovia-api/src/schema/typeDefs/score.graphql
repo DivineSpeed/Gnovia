@@ -1,0 +1,38 @@
+type TravelScore {
+  id: ID!
+  destination: Destination!
+  overall: Float!
+  weatherScore: Float
+  safetyScore: Float
+  seasonScore: Float
+  crowdScore: Float
+  reasoning: [String!]!
+  computedAt: DateTime!
+}
+
+# ── Smart Suggest ──
+input SmartSuggestInput {
+  startDate: DateTime
+  endDate: DateTime
+  travelStyle: TravelStyle
+  budgetRange: BudgetRange
+  preferredClimate: PreferredClimate
+  limit: Int
+}
+
+type SmartSuggestResult {
+  suggestions: [SuggestionItem!]!
+  generatedAt: DateTime!
+}
+
+type SuggestionItem {
+  destination: Destination!
+  score: TravelScore!
+  reasoning: [String!]!
+  rank: Int!
+}
+
+# ── Queries ──
+extend type Query {
+  smartSuggest(input: SmartSuggestInput): SmartSuggestResult! @auth(requires: USER)
+}

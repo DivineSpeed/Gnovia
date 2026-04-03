@@ -1,0 +1,10 @@
+[
+  { "name": "Adventure", "slug": "adventure", "icon": "🏔️", "description": "Hiking, climbing, extreme sports, and outdoor thrills" },
+  { "name": "Culture", "slug": "culture", "icon": "🏛️", "description": "Museums, historical sites, local traditions, and art" },
+  { "name": "Food", "slug": "food", "icon": "🍽️", "description": "Local cuisine, street food, fine dining, and food tours" },
+  { "name": "Nature", "slug": "nature", "icon": "🌿", "description": "Parks, wildlife, gardens, and natural wonders" },
+  { "name": "Nightlife", "slug": "nightlife", "icon": "🌙", "description": "Bars, clubs, live music, and evening entertainment" },
+  { "name": "Shopping", "slug": "shopping", "icon": "🛍️", "description": "Markets, boutiques, souvenirs, and local crafts" },
+  { "name": "History", "slug": "history", "icon": "📜", "description": "Ancient ruins, monuments, battlefields, and heritage sites" },
+  { "name": "Wellness", "slug": "wellness", "icon": "🧘", "description": "Spas, yoga retreats, thermal baths, and relaxation" }
+]

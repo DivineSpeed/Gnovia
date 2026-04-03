@@ -1,0 +1,13 @@
+type WeatherData {
+  id: ID!
+  destination: Destination!
+  date: DateTime!
+  tempMin: Float
+  tempMax: Float
+  humidity: Int
+  condition: WeatherCondition
+  windSpeed: Float
+  icon: String
+  suitability: WeatherSuitability
+  fetchedAt: DateTime!
+}

@@ -1,0 +1,34 @@
+# ── Subscription Event Types ──
+
+type TripAlertEvent {
+  tripId: ID!
+  type: String!
+  message: String!
+  severity: RiskLevel!
+  affectedDestination: Destination
+  createdAt: DateTime!
+}
+
+type GlobalFeedEvent {
+  action: String!
+  entityType: String!
+  entityId: ID!
+  message: String!
+  createdAt: DateTime!
+}
+
+# ── Subscription Definitions ──
+
+extend type Subscription {
+  """Live weather updates for a destination. Returns new data when weather is refreshed."""
+  weatherUpdated(destinationId: ID!): WeatherInfo!
+
+  """Live travel score updates when a destination's score is recomputed."""
+  travelScoreUpdated(destinationId: ID!): TravelScore!
+
+  """Global risk alert feed — fires when any risk alert is created or updated."""
+  riskAlertPublished: RiskAlert!
+
+  """Trip status changes for the authenticated user's trips."""
+  tripStatusChanged: Trip!
+}

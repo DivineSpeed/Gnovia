@@ -1,0 +1,103 @@
+type Trip {
+  id: ID!
+  user: String!
+  name: String!
+  startDate: DateTime!
+  endDate: DateTime!
+  status: TripStatus!
+  totalBudget: Float
+  currency: String!
+  coverImageUrl: String
+  notes: String
+  destinations: [TripDestination!]!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type TripDestination {
+  id: ID!
+  trip: Trip!
+  destination: Destination!
+  arrivalDate: DateTime!
+  departureDate: DateTime!
+  order: Int!
+  transportMode: TransportMode
+  days: [ItineraryDay!]!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+# ── Connection ──
+type TripConnection {
+  edges: [TripEdge!]!
+  pageInfo: PageInfo!
+}
+
+type TripEdge {
+  cursor: String!
+  node: Trip!
+}
+
+# ── Filters ──
+input TripFilter {
+  status: TripStatus
+  upcoming: Boolean
+}
+
+# ── Inputs ──
+input CreateTripInput {
+  name: String!
+  startDate: DateTime!
+  endDate: DateTime!
+  totalBudget: Float
+  currency: String
+  coverImageUrl: String
+  notes: String
+}
+
+input UpdateTripInput {
+  name: String
+  startDate: DateTime
+  endDate: DateTime
+  status: TripStatus
+  totalBudget: Float
+  currency: String
+  coverImageUrl: String
+  notes: String
+}
+
+input AddTripDestinationInput {
+  destinationId: ID!
+  arrivalDate: DateTime!
+  departureDate: DateTime!
+  order: Int!
+  transportMode: TransportMode
+}
+
+input UpdateTripDestinationInput {
+  arrivalDate: DateTime
+  departureDate: DateTime
+  order: Int
+  transportMode: TransportMode
+}
+
+# ── Queries ──
+extend type Query {
+  myTrips(
+    filter: TripFilter
+    pagination: PaginationInput
+  ): TripConnection! @auth(requires: USER)
+
+  trip(id: ID!): Trip @auth(requires: USER)
+}
+
+# ── Mutations ──
+extend type Mutation {
+  createTrip(input: CreateTripInput!): Trip! @auth(requires: USER)
+  updateTrip(id: ID!, input: UpdateTripInput!): Trip! @auth(requires: USER)
+  deleteTrip(id: ID!): Boolean! @auth(requires: USER)
+
+  addTripDestination(tripId: ID!, input: AddTripDestinationInput!): TripDestination! @auth(requires: USER)
+  updateTripDestination(id: ID!, input: UpdateTripDestinationInput!): TripDestination! @auth(requires: USER)
+  removeTripDestination(id: ID!): Boolean! @auth(requires: USER)
+}

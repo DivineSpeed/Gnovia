@@ -1,0 +1,57 @@
+{
+  "name": "gnovia-api",
+  "version": "1.0.0",
+  "description": "Gnovia — Intelligent Travel Planning GraphQL API",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "codegen": "graphql-codegen --config codegen.ts",
+    "seed": "tsx src/seeds/index.ts"
+  },
+  "keywords": [
+    "graphql",
+    "travel",
+    "apollo-server",
+    "mongodb"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@apollo/server": "^4.11.3",
+    "@graphql-tools/load-files": "^7.0.0",
+    "@graphql-tools/merge": "^9.0.12",
+    "@graphql-tools/schema": "^10.0.11",
+    "@graphql-tools/utils": "^11.0.0",
+    "cors": "^2.8.5",
+    "dataloader": "^2.2.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.1",
+    "graphql": "^16.9.0",
+    "graphql-depth-limit": "^1.1.0",
+    "graphql-query-complexity": "^1.1.0",
+    "graphql-subscriptions": "^3.0.0",
+    "graphql-tag": "^2.12.6",
+    "graphql-validation-complexity": "^0.4.2",
+    "graphql-ws": "^6.0.8",
+    "jsonwebtoken": "^9.0.3",
+    "jwks-rsa": "^4.0.1",
+    "mongoose": "^8.9.5",
+    "ws": "^8.20.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "^5.0.3",
+    "@graphql-codegen/typescript": "^4.1.2",
+    "@graphql-codegen/typescript-resolvers": "^4.4.1",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.25",
+    "@types/graphql-depth-limit": "^1.1.6",
+    "@types/graphql-validation-complexity": "^0.4.4",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^22.10.5",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

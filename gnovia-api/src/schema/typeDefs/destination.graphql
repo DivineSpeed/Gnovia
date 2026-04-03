@@ -1,0 +1,111 @@
+type Destination {
+  id: ID!
+  name: String!
+  country: Country!
+  lat: Float!
+  lng: Float!
+  description: String
+  imageUrl: String
+  photos: [String!]!
+  timezone: String
+  bestSeason: String
+  avgBudgetPerDay: Float
+  climate: Climate
+  activities: [Activity!]!
+  travelScore: TravelScore
+  weather: WeatherInfo
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type WeatherInfo {
+  temperature: Float!
+  feelsLike: Float!
+  tempMin: Float!
+  tempMax: Float!
+  humidity: Int!
+  condition: String!
+  description: String!
+  icon: String!
+  windSpeed: Float!
+  suitability: WeatherSuitability!
+  fetchedAt: DateTime!
+}
+
+# ── Connection ──
+type DestinationConnection {
+  edges: [DestinationEdge!]!
+  pageInfo: PageInfo!
+}
+
+type DestinationEdge {
+  cursor: String!
+  node: Destination!
+}
+
+# ── Filters & Sorting ──
+input DestinationFilter {
+  search: String
+  countryId: ID
+  climate: Climate
+  minBudget: Float
+  maxBudget: Float
+  bestSeason: String
+}
+
+enum DestinationSortField {
+  NAME
+  BUDGET
+}
+
+input DestinationSortInput {
+  field: DestinationSortField!
+  direction: SortDirection!
+}
+
+# ── Inputs ──
+input CreateDestinationInput {
+  name: String!
+  countryId: ID!
+  lat: Float!
+  lng: Float!
+  description: String
+  imageUrl: String
+  photos: [String!]
+  timezone: String
+  bestSeason: String
+  avgBudgetPerDay: Float
+  climate: Climate
+}
+
+input UpdateDestinationInput {
+  name: String
+  countryId: ID
+  lat: Float
+  lng: Float
+  description: String
+  imageUrl: String
+  photos: [String!]
+  timezone: String
+  bestSeason: String
+  avgBudgetPerDay: Float
+  climate: Climate
+}
+
+# ── Queries ──
+extend type Query {
+  destinations(
+    filter: DestinationFilter
+    pagination: PaginationInput
+    sort: DestinationSortInput
+  ): DestinationConnection!
+
+  destination(id: ID!): Destination
+}
+
+# ── Mutations (Admin only) ──
+extend type Mutation {
+  createDestination(input: CreateDestinationInput!): Destination! @auth(requires: ADMIN)
+  updateDestination(id: ID!, input: UpdateDestinationInput!): Destination! @auth(requires: ADMIN)
+  deleteDestination(id: ID!): Boolean! @auth(requires: ADMIN)
+}

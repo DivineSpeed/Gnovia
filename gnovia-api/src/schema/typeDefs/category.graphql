@@ -1,0 +1,12 @@
+type Category {
+  id: ID!
+  name: String!
+  slug: String!
+  icon: String
+  description: String
+}
+
+# ── Queries ──
+extend type Query {
+  categories: [Category!]!
+}

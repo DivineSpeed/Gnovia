@@ -1,0 +1,880 @@
+[
+  {
+    "destinationName": "Paris",
+    "name": "Visit the Louvre Museum",
+    "categories": [
+      "culture",
+      "history"
+    ],
+    "type": "INDOOR",
+    "duration": 240,
+    "estimatedCost": 17,
+    "rating": 4.8,
+    "description": "Explore the world's largest art museum, home to the Mona Lisa and Venus de Milo.",
+    "imageUrl": "https://images.unsplash.com/photo-1499426600726-ac29f4a1a3fe?w=800&q=80"
+  },
+  {
+    "destinationName": "Paris",
+    "name": "Eiffel Tower Sunset Visit",
+    "categories": [
+      "culture"
+    ],
+    "type": "BOTH",
+    "duration": 120,
+    "estimatedCost": 26,
+    "rating": 4.9,
+    "description": "Ascend the iconic iron tower for panoramic views of Paris bathed in golden sunset light.",
+    "imageUrl": "https://images.unsplash.com/photo-1543349689-9a4d426bee8e?w=800&q=80"
+  },
+  {
+    "destinationName": "Paris",
+    "name": "Seine River Cruise",
+    "categories": [
+      "culture",
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 90,
+    "estimatedCost": 15,
+    "rating": 4.5,
+    "description": "Glide past Notre-Dame, the Musée d'Orsay, and Pont Alexandre III on a scenic river cruise."
+  },
+  {
+    "destinationName": "Paris",
+    "name": "Montmartre Food Tour",
+    "categories": [
+      "food",
+      "culture"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 85,
+    "rating": 4.7,
+    "description": "Taste artisan cheeses, freshly baked croissants, and French wines in the bohemian Montmartre quarter."
+  },
+  {
+    "destinationName": "Barcelona",
+    "name": "Sagrada Familia Tour",
+    "categories": [
+      "culture",
+      "history"
+    ],
+    "type": "BOTH",
+    "duration": 120,
+    "estimatedCost": 26,
+    "rating": 4.9,
+    "description": "Marvel at Gaudí's unfinished masterpiece — a basilica unlike anything else on Earth."
+  },
+  {
+    "destinationName": "Barcelona",
+    "name": "La Boqueria Market Visit",
+    "categories": [
+      "food",
+      "shopping"
+    ],
+    "type": "INDOOR",
+    "duration": 90,
+    "estimatedCost": 20,
+    "rating": 4.6,
+    "description": "Wander through Barcelona's most famous food market sampling fresh juices, jamón, and seafood."
+  },
+  {
+    "destinationName": "Barcelona",
+    "name": "Park Güell Exploration",
+    "categories": [
+      "nature",
+      "culture"
+    ],
+    "type": "OUTDOOR",
+    "duration": 120,
+    "estimatedCost": 10,
+    "rating": 4.5,
+    "description": "Explore Gaudí's colorful mosaic park with stunning views over the city and Mediterranean."
+  },
+  {
+    "destinationName": "Rome",
+    "name": "Colosseum Guided Tour",
+    "categories": [
+      "history",
+      "culture"
+    ],
+    "type": "BOTH",
+    "duration": 180,
+    "estimatedCost": 50,
+    "rating": 4.8,
+    "description": "Step into the ancient arena where gladiators once fought, with expert historical commentary."
+  },
+  {
+    "destinationName": "Rome",
+    "name": "Vatican Museums & Sistine Chapel",
+    "categories": [
+      "culture",
+      "history"
+    ],
+    "type": "INDOOR",
+    "duration": 240,
+    "estimatedCost": 20,
+    "rating": 4.9,
+    "description": "Witness Michelangelo's ceiling and explore one of the world's greatest art collections."
+  },
+  {
+    "destinationName": "Rome",
+    "name": "Trastevere Evening Food Walk",
+    "categories": [
+      "food",
+      "nightlife"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 65,
+    "rating": 4.7,
+    "description": "Sample authentic Roman cuisine — supplì, cacio e pepe, and gelato — in charming cobblestone streets."
+  },
+  {
+    "destinationName": "Tokyo",
+    "name": "Tsukiji Outer Market Food Tour",
+    "categories": [
+      "food"
+    ],
+    "type": "OUTDOOR",
+    "duration": 150,
+    "estimatedCost": 40,
+    "rating": 4.7,
+    "description": "Taste the freshest sushi, tamagoyaki, and matcha treats at Tokyo's legendary seafood market."
+  },
+  {
+    "destinationName": "Tokyo",
+    "name": "Senso-ji Temple & Asakusa",
+    "categories": [
+      "culture",
+      "history"
+    ],
+    "type": "OUTDOOR",
+    "duration": 120,
+    "estimatedCost": 0,
+    "rating": 4.6,
+    "description": "Visit Tokyo's oldest temple, browse Nakamise shopping street, and experience traditional Japan."
+  },
+  {
+    "destinationName": "Tokyo",
+    "name": "Shibuya & Harajuku Walking Tour",
+    "categories": [
+      "culture",
+      "shopping"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 0,
+    "rating": 4.4,
+    "description": "Experience the famous scramble crossing, quirky Harajuku fashion, and Meiji Shrine."
+  },
+  {
+    "destinationName": "Tokyo",
+    "name": "Robot Restaurant Show",
+    "categories": [
+      "nightlife",
+      "culture"
+    ],
+    "type": "INDOOR",
+    "duration": 90,
+    "estimatedCost": 80,
+    "rating": 4.2,
+    "description": "A wild neon-lit spectacle of robots, dancers, and lasers in the heart of Shinjuku."
+  },
+  {
+    "destinationName": "Bali",
+    "name": "Tegallalang Rice Terrace Walk",
+    "categories": [
+      "nature",
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 120,
+    "estimatedCost": 5,
+    "rating": 4.6,
+    "description": "Walk through stunning cascading rice paddies with a backdrop of swaying coconut palms."
+  },
+  {
+    "destinationName": "Bali",
+    "name": "Ubud Yoga & Spa Day",
+    "categories": [
+      "wellness"
+    ],
+    "type": "INDOOR",
+    "duration": 300,
+    "estimatedCost": 50,
+    "rating": 4.8,
+    "description": "Deep relaxation with yoga, Balinese massage, and meditation in a tropical jungle setting."
+  },
+  {
+    "destinationName": "Bali",
+    "name": "Uluwatu Temple Sunset & Kecak Dance",
+    "categories": [
+      "culture",
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 10,
+    "rating": 4.7,
+    "description": "Watch a mesmerizing fire dance performance at a clifftop temple as the sun sets over the Indian Ocean."
+  },
+  {
+    "destinationName": "New York City",
+    "name": "Central Park Bike Tour",
+    "categories": [
+      "nature",
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 120,
+    "estimatedCost": 40,
+    "rating": 4.5,
+    "description": "Cycle through Manhattan's green heart, past Bethesda Fountain, Bow Bridge, and Strawberry Fields."
+  },
+  {
+    "destinationName": "New York City",
+    "name": "Broadway Show",
+    "categories": [
+      "culture",
+      "nightlife"
+    ],
+    "type": "INDOOR",
+    "duration": 150,
+    "estimatedCost": 120,
+    "rating": 4.9,
+    "description": "Experience the magic of a world-class theater production in the heart of Times Square."
+  },
+  {
+    "destinationName": "New York City",
+    "name": "Metropolitan Museum of Art",
+    "categories": [
+      "culture",
+      "history"
+    ],
+    "type": "INDOOR",
+    "duration": 240,
+    "estimatedCost": 30,
+    "rating": 4.8,
+    "description": "One of the world's greatest museums spanning 5,000 years of art from every corner of the globe."
+  },
+  {
+    "destinationName": "Dubai",
+    "name": "Desert Safari & BBQ Dinner",
+    "categories": [
+      "adventure",
+      "food"
+    ],
+    "type": "OUTDOOR",
+    "duration": 360,
+    "estimatedCost": 80,
+    "rating": 4.6,
+    "description": "Dune bashing, camel rides, sandboarding, and a traditional Arabian BBQ under the stars."
+  },
+  {
+    "destinationName": "Dubai",
+    "name": "Burj Khalifa At The Top",
+    "categories": [
+      "culture"
+    ],
+    "type": "INDOOR",
+    "duration": 90,
+    "estimatedCost": 40,
+    "rating": 4.7,
+    "description": "Ascend the world's tallest building for breathtaking 360° views from the 148th floor."
+  },
+  {
+    "destinationName": "Marrakech",
+    "name": "Souk & Medina Walking Tour",
+    "categories": [
+      "culture",
+      "shopping"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 25,
+    "rating": 4.5,
+    "description": "Navigate the labyrinthine alleys of the old medina, bargaining for spices, lanterns, and leather goods."
+  },
+  {
+    "destinationName": "Marrakech",
+    "name": "Traditional Hammam Experience",
+    "categories": [
+      "wellness"
+    ],
+    "type": "INDOOR",
+    "duration": 120,
+    "estimatedCost": 30,
+    "rating": 4.6,
+    "description": "Relax in a Moroccan steam bath with exfoliating scrub and argan oil massage."
+  },
+  {
+    "destinationName": "Cape Town",
+    "name": "Table Mountain Hike",
+    "categories": [
+      "adventure",
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 300,
+    "estimatedCost": 0,
+    "rating": 4.8,
+    "description": "Summit Cape Town's iconic flat-topped mountain via Platteklip Gorge for sweeping views of the Atlantic."
+  },
+  {
+    "destinationName": "Cape Town",
+    "name": "Cape Winelands Tour",
+    "categories": [
+      "food"
+    ],
+    "type": "OUTDOOR",
+    "duration": 480,
+    "estimatedCost": 70,
+    "rating": 4.7,
+    "description": "Visit Stellenbosch and Franschhoek wineries for tastings of world-class Pinotage and Chenin Blanc."
+  },
+  {
+    "destinationName": "Reykjavik",
+    "name": "Northern Lights Chase",
+    "categories": [
+      "nature",
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 300,
+    "estimatedCost": 80,
+    "rating": 4.8,
+    "description": "Hunt for the aurora borealis in the dark Icelandic skies with expert guides."
+  },
+  {
+    "destinationName": "Reykjavik",
+    "name": "Golden Circle Day Trip",
+    "categories": [
+      "nature",
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 480,
+    "estimatedCost": 60,
+    "rating": 4.7,
+    "description": "Visit Thingvellir National Park, Geysir geothermal area, and the thundering Gullfoss waterfall."
+  },
+  {
+    "destinationName": "Reykjavik",
+    "name": "Blue Lagoon Soak",
+    "categories": [
+      "wellness",
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 70,
+    "rating": 4.6,
+    "description": "Relax in milky-blue geothermal waters surrounded by lava fields."
+  },
+  {
+    "destinationName": "Kyoto",
+    "name": "Fushimi Inari Shrine Hike",
+    "categories": [
+      "culture",
+      "adventure",
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 0,
+    "rating": 4.8,
+    "description": "Walk through thousands of vermillion torii gates winding up the sacred Mount Inari."
+  },
+  {
+    "destinationName": "Kyoto",
+    "name": "Traditional Tea Ceremony",
+    "categories": [
+      "culture",
+      "wellness"
+    ],
+    "type": "INDOOR",
+    "duration": 90,
+    "estimatedCost": 30,
+    "rating": 4.6,
+    "description": "Experience the meditative art of Japanese tea preparation in a historic machiya townhouse."
+  },
+  {
+    "destinationName": "Istanbul",
+    "name": "Hagia Sophia & Blue Mosque",
+    "categories": [
+      "history",
+      "culture"
+    ],
+    "type": "INDOOR",
+    "duration": 180,
+    "estimatedCost": 25,
+    "rating": 4.9,
+    "description": "Visit two of the world's most impressive religious buildings, separated by just a few hundred meters."
+  },
+  {
+    "destinationName": "Istanbul",
+    "name": "Grand Bazaar Shopping",
+    "categories": [
+      "shopping",
+      "culture"
+    ],
+    "type": "INDOOR",
+    "duration": 150,
+    "estimatedCost": 0,
+    "rating": 4.4,
+    "description": "Explore one of the world's oldest and largest covered markets with over 4,000 shops."
+  },
+  {
+    "destinationName": "Istanbul",
+    "name": "Bosphorus Sunset Cruise",
+    "categories": [
+      "nature",
+      "culture"
+    ],
+    "type": "OUTDOOR",
+    "duration": 120,
+    "estimatedCost": 20,
+    "rating": 4.7,
+    "description": "Sail between Europe and Asia as Ottoman palaces and medieval fortresses glide past."
+  },
+  {
+    "destinationName": "Queenstown",
+    "name": "Bungee Jump at Kawarau Bridge",
+    "categories": [
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 60,
+    "estimatedCost": 160,
+    "rating": 4.7,
+    "description": "Leap from the world's first commercial bungee jumping site, 43 meters above the Kawarau River."
+  },
+  {
+    "destinationName": "Queenstown",
+    "name": "Milford Sound Day Cruise",
+    "categories": [
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 600,
+    "estimatedCost": 120,
+    "rating": 4.9,
+    "description": "Cruise through New Zealand's most spectacular fiord with towering peaks, waterfalls, and dolphins."
+  },
+  {
+    "destinationName": "Maldives",
+    "name": "Snorkeling at Coral Reef",
+    "categories": [
+      "adventure",
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 50,
+    "rating": 4.8,
+    "description": "Swim among manta rays, reef sharks, and vibrant coral in crystal-clear Indian Ocean waters."
+  },
+  {
+    "destinationName": "Maldives",
+    "name": "Sunset Dolphin Cruise",
+    "categories": [
+      "nature",
+      "wellness"
+    ],
+    "type": "OUTDOOR",
+    "duration": 120,
+    "estimatedCost": 60,
+    "rating": 4.7,
+    "description": "Watch pods of spinner dolphins leap and play as the sun sinks below the horizon."
+  },
+  {
+    "destinationName": "Amsterdam",
+    "name": "Anne Frank House Tour",
+    "categories": [
+      "history",
+      "culture"
+    ],
+    "type": "INDOOR",
+    "duration": 90,
+    "estimatedCost": 16,
+    "rating": 4.8,
+    "description": "Visit the historic 17th-century canal house and secret annex where Anne Frank and her family hid during World War II."
+  },
+  {
+    "destinationName": "Amsterdam",
+    "name": "Classic Canal Boat Cruise",
+    "categories": [
+      "culture",
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 75,
+    "estimatedCost": 20,
+    "rating": 4.5,
+    "description": "Glide through Amsterdam's UNESCO-listed canal ring and learn about the city's rich trading history."
+  },
+  {
+    "destinationName": "Lisbon",
+    "name": "Pastel de Nata Baking Class",
+    "categories": [
+      "food",
+      "culture"
+    ],
+    "type": "INDOOR",
+    "duration": 120,
+    "estimatedCost": 45,
+    "rating": 4.9,
+    "description": "Learn the secret techniques to bake Portugal's famous custard tarts from scratch in a local bakery."
+  },
+  {
+    "destinationName": "Prague",
+    "name": "Prague Castle Walking Tour",
+    "categories": [
+      "history",
+      "culture"
+    ],
+    "type": "BOTH",
+    "duration": 180,
+    "estimatedCost": 35,
+    "rating": 4.7,
+    "description": "Explore the largest ancient castle complex in the world, including St. Vitus Cathedral and the Golden Lane."
+  },
+  {
+    "destinationName": "Bangkok",
+    "name": "Grand Palace & Wat Phra Kaew",
+    "categories": [
+      "culture",
+      "history"
+    ],
+    "type": "BOTH",
+    "duration": 150,
+    "estimatedCost": 15,
+    "rating": 4.6,
+    "description": "Marvel at the spectacular architecture of the Thai royal residence and the sacred Temple of the Emerald Buddha."
+  },
+  {
+    "destinationName": "Singapore",
+    "name": "Gardens by the Bay Light Show",
+    "categories": [
+      "nature",
+      "nightlife"
+    ],
+    "type": "OUTDOOR",
+    "duration": 45,
+    "estimatedCost": 0,
+    "rating": 4.8,
+    "description": "Watch the iconic Supertrees come alive with a mesmerizing display of light and sound against the night sky."
+  },
+  {
+    "destinationName": "Rio de Janeiro",
+    "name": "Sugarloaf Mountain Cable Car",
+    "categories": [
+      "nature",
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 120,
+    "estimatedCost": 30,
+    "rating": 4.8,
+    "description": "Ride the glass-walled cable car to the summit for breathtaking panoramic views of Guanabara Bay and Copacabana."
+  },
+  {
+    "destinationName": "Mexico City",
+    "name": "Teotihuacan Hot Air Balloon Flight",
+    "categories": [
+      "adventure",
+      "history"
+    ],
+    "type": "OUTDOOR",
+    "duration": 240,
+    "estimatedCost": 150,
+    "rating": 4.9,
+    "description": "Float silently over the ancient Pyramids of the Sun and Moon as the sun rises over the Teotihuacan valley."
+  },
+  {
+    "destinationName": "Cairo",
+    "name": "Giza Pyramids & Sphinx Camel Ride",
+    "categories": [
+      "history",
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 120,
+    "estimatedCost": 40,
+    "rating": 4.5,
+    "description": "Experience the last remaining Wonder of the Ancient World from the back of a camel in the Saharan sands."
+  },
+  {
+    "destinationName": "Sydney",
+    "name": "Sydney Opera House Guided Tour",
+    "categories": [
+      "culture",
+      "history"
+    ],
+    "type": "INDOOR",
+    "duration": 60,
+    "estimatedCost": 25,
+    "rating": 4.7,
+    "description": "Step beneath the famous sails to discover the history and magic behind one of the world's most recognizable buildings."
+  },
+  {
+    "destinationName": "Buenos Aires",
+    "name": "Tango Show and Traditional Dinner",
+    "categories": [
+      "culture",
+      "nightlife"
+    ],
+    "type": "INDOOR",
+    "duration": 240,
+    "estimatedCost": 85,
+    "rating": 4.8,
+    "description": "Enjoy a passionate, world-class tango performance paired with Argentine steak and Malbec wine."
+  },
+  {
+    "destinationName": "Hanoi",
+    "name": "Halong Bay Full-Day Cruise",
+    "categories": [
+      "nature",
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 600,
+    "estimatedCost": 60,
+    "rating": 4.7,
+    "description": "Sail through emerald waters towering with thousands of limestone karsts, including a stop for kayaking and cave exploration."
+  },
+  {
+    "destinationName": "Vancouver",
+    "name": "Capilano Suspension Bridge Park",
+    "categories": [
+      "nature",
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 45,
+    "rating": 4.6,
+    "description": "Walk across the swaying 137-meter-long bridge suspended high above the Capilano River in a lush rainforest."
+  },
+  {
+    "destinationName": "Seoul",
+    "name": "Gyeongbokgung Palace Hanbok Experience",
+    "categories": [
+      "culture",
+      "history"
+    ],
+    "type": "BOTH",
+    "duration": 180,
+    "estimatedCost": 20,
+    "rating": 4.8,
+    "description": "Rent traditional Korean attire and wander through the largest of the Five Grand Palaces for incredible photos."
+  },
+  {
+    "destinationName": "Dubrovnik",
+    "name": "Game of Thrones Walking Tour",
+    "categories": [
+      "culture",
+      "history"
+    ],
+    "type": "OUTDOOR",
+    "duration": 120,
+    "estimatedCost": 35,
+    "rating": 4.6,
+    "description": "Walk the real-world streets of King's Landing, visiting iconic filming locations within the walled Old Town."
+  },
+  {
+    "destinationName": "Santorini",
+    "name": "Sunset Catamaran Cruise",
+    "categories": [
+      "nature",
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 300,
+    "estimatedCost": 120,
+    "rating": 4.9,
+    "description": "Sail through the volcanic caldera, swim in hot springs, and watch the world-famous Oia sunset from the water."
+  },
+  {
+    "destinationName": "Santorini",
+    "name": "Volcanic Vineyard Wine Tasting",
+    "categories": [
+      "food",
+      "culture"
+    ],
+    "type": "BOTH",
+    "duration": 120,
+    "estimatedCost": 45,
+    "rating": 4.7,
+    "description": "Taste unique Assyrtiko wines grown in volcanic soil at a cliffside estate overlooking the Aegean Sea."
+  },
+  {
+    "destinationName": "Kyoto",
+    "name": "Arashiyama Bamboo Grove Rickshaw Tour",
+    "categories": [
+      "nature",
+      "culture"
+    ],
+    "type": "OUTDOOR",
+    "duration": 60,
+    "estimatedCost": 40,
+    "rating": 4.8,
+    "description": "Ride through the towering, otherworldly bamboo stalks in a traditional hand-pulled rickshaw."
+  },
+  {
+    "destinationName": "Rome",
+    "name": "Authentic Pasta Making Class",
+    "categories": [
+      "food",
+      "culture"
+    ],
+    "type": "INDOOR",
+    "duration": 180,
+    "estimatedCost": 65,
+    "rating": 4.9,
+    "description": "Learn to make perfect ravioli and fettuccine from scratch with a local Italian chef, followed by a wine-paired lunch."
+  },
+  {
+    "destinationName": "Tokyo",
+    "name": "Akihabara Anime & Gaming Tour",
+    "categories": [
+      "culture",
+      "nightlife"
+    ],
+    "type": "BOTH",
+    "duration": 150,
+    "estimatedCost": 30,
+    "rating": 4.6,
+    "description": "Dive into Japan's otaku culture with a guided walk through retro arcades, maid cafes, and massive electronic stores."
+  },
+  {
+    "destinationName": "Marrakech",
+    "name": "Atlas Mountains Hot Air Balloon",
+    "categories": [
+      "adventure",
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 240,
+    "estimatedCost": 200,
+    "rating": 4.8,
+    "description": "Watch the sunrise over the dramatic peaks of the Atlas Mountains and the surrounding desert landscape."
+  },
+  {
+    "destinationName": "New York City",
+    "name": "Statue of Liberty & Ellis Island",
+    "categories": [
+      "history",
+      "culture"
+    ],
+    "type": "OUTDOOR",
+    "duration": 240,
+    "estimatedCost": 30,
+    "rating": 4.7,
+    "description": "Take the ferry to Liberty Island and trace the footsteps of millions of immigrants at the historic Ellis Island museum."
+  },
+  {
+    "destinationName": "Dubai",
+    "name": "Skydive Over the Palm Jumeirah",
+    "categories": [
+      "adventure"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 600,
+    "rating": 4.9,
+    "description": "Experience the ultimate adrenaline rush with a tandem skydive offering unparalleled views of the man-made island."
+  },
+  {
+    "destinationName": "Maldives",
+    "name": "Underwater Restaurant Dinner",
+    "categories": [
+      "food",
+      "nature"
+    ],
+    "type": "INDOOR",
+    "duration": 120,
+    "estimatedCost": 350,
+    "rating": 4.9,
+    "description": "Dine 5 meters below the ocean surface, surrounded by panoramic glass views of coral reefs and marine life."
+  },
+  {
+    "destinationName": "Cape Town",
+    "name": "Boulders Beach Penguin Colony",
+    "categories": [
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 90,
+    "estimatedCost": 10,
+    "rating": 4.8,
+    "description": "Walk the wooden boardwalks to observe a thriving colony of adorable, endangered African penguins in their natural habitat."
+  },
+  {
+    "destinationName": "Reykjavik",
+    "name": "Katla Ice Cave Tour",
+    "categories": [
+      "adventure",
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 150,
+    "rating": 4.7,
+    "description": "Strap on crampons and explore the mesmerizing blue and black ice formations hidden beneath a massive glacier."
+  },
+  {
+    "destinationName": "Singapore",
+    "name": "Night Safari Wildlife Park",
+    "categories": [
+      "nature",
+      "nightlife"
+    ],
+    "type": "OUTDOOR",
+    "duration": 180,
+    "estimatedCost": 40,
+    "rating": 4.5,
+    "description": "Embark on a guided tram ride through the world's first nocturnal wildlife park to see leopards, elephants, and pangolins."
+  },
+  {
+    "destinationName": "Barcelona",
+    "name": "Tapas & Flamenco Evening",
+    "categories": [
+      "food",
+      "culture",
+      "nightlife"
+    ],
+    "type": "INDOOR",
+    "duration": 210,
+    "estimatedCost": 75,
+    "rating": 4.7,
+    "description": "Start with a guided tapas crawl through the Gothic Quarter, ending with a passionate, live flamenco performance."
+  },
+  {
+    "destinationName": "Amsterdam",
+    "name": "Van Gogh Museum Access",
+    "categories": [
+      "culture",
+      "history"
+    ],
+    "type": "INDOOR",
+    "duration": 150,
+    "estimatedCost": 22,
+    "rating": 4.8,
+    "description": "Discover the world's largest collection of artworks by Vincent van Gogh, including Sunflowers and The Bedroom."
+  },
+  {
+    "destinationName": "Bali",
+    "name": "Mount Batur Sunrise Trek",
+    "categories": [
+      "adventure",
+      "nature"
+    ],
+    "type": "OUTDOOR",
+    "duration": 360,
+    "estimatedCost": 45,
+    "rating": 4.6,
+    "description": "Hike an active volcano under the stars to witness a spectacular sunrise above the clouds."
+  }
+]

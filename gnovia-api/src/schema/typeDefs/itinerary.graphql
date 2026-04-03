@@ -1,0 +1,60 @@
+type ItineraryDay {
+  id: ID!
+  tripDestination: TripDestination!
+  date: DateTime!
+  dayNumber: Int!
+  notes: String
+  activities: [ItineraryActivity!]!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type ItineraryActivity {
+  id: ID!
+  itineraryDay: ItineraryDay!
+  activity: Activity!
+  startTime: String
+  endTime: String
+  notes: String
+  status: ItineraryActivityStatus!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+# ── Inputs ──
+input AddItineraryDayInput {
+  date: DateTime!
+  dayNumber: Int!
+  notes: String
+}
+
+input UpdateItineraryDayInput {
+  date: DateTime
+  dayNumber: Int
+  notes: String
+}
+
+input AddItineraryActivityInput {
+  activityId: ID!
+  startTime: String
+  endTime: String
+  notes: String
+}
+
+input UpdateItineraryActivityInput {
+  startTime: String
+  endTime: String
+  notes: String
+  status: ItineraryActivityStatus
+}
+
+# ── Mutations ──
+extend type Mutation {
+  addItineraryDay(tripDestinationId: ID!, input: AddItineraryDayInput!): ItineraryDay! @auth(requires: USER)
+  updateItineraryDay(id: ID!, input: UpdateItineraryDayInput!): ItineraryDay! @auth(requires: USER)
+  removeItineraryDay(id: ID!): Boolean! @auth(requires: USER)
+
+  addItineraryActivity(itineraryDayId: ID!, input: AddItineraryActivityInput!): ItineraryActivity! @auth(requires: USER)
+  updateItineraryActivity(id: ID!, input: UpdateItineraryActivityInput!): ItineraryActivity! @auth(requires: USER)
+  removeItineraryActivity(id: ID!): Boolean! @auth(requires: USER)
+}

@@ -1,0 +1,45 @@
+type RiskAlert {
+  id: ID!
+  destination: Destination
+  country: Country
+  type: RiskAlertType!
+  severity: RiskLevel!
+  title: String!
+  description: String!
+  source: String
+  isActive: Boolean!
+  validFrom: DateTime
+  validUntil: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+# ── Subscription Event ──
+type RiskAlertEvent {
+  action: String!
+  riskAlert: RiskAlert!
+}
+
+# ── Inputs ──
+input CreateRiskAlertInput {
+  destinationId: ID
+  countryId: ID
+  type: RiskAlertType!
+  severity: RiskLevel!
+  title: String!
+  description: String!
+  source: String
+  validFrom: DateTime
+  validUntil: DateTime
+}
+
+input UpdateRiskAlertInput {
+  type: RiskAlertType
+  severity: RiskLevel
+  title: String
+  description: String
+  source: String
+  isActive: Boolean
+  validFrom: DateTime
+  validUntil: DateTime
+}

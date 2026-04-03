@@ -1,0 +1,77 @@
+type Activity {
+  id: ID!
+  name: String!
+  destination: Destination!
+  categories: [Category!]!
+  type: ActivityType!
+  duration: Int
+  estimatedCost: Float
+  rating: Float
+  description: String
+  imageUrl: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+# ── Connection ──
+type ActivityConnection {
+  edges: [ActivityEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ActivityEdge {
+  cursor: String!
+  node: Activity!
+}
+
+# ── Filters ──
+input ActivityFilter {
+  search: String
+  destinationId: ID
+  categoryId: ID
+  type: ActivityType
+  maxDuration: Int
+  maxCost: Float
+}
+
+# ── Inputs ──
+input CreateActivityInput {
+  name: String!
+  destinationId: ID!
+  categoryIds: [ID!]
+  type: ActivityType!
+  duration: Int
+  estimatedCost: Float
+  rating: Float
+  description: String
+  imageUrl: String
+}
+
+input UpdateActivityInput {
+  name: String
+  destinationId: ID
+  categoryIds: [ID!]
+  type: ActivityType
+  duration: Int
+  estimatedCost: Float
+  rating: Float
+  description: String
+  imageUrl: String
+}
+
+# ── Queries ──
+extend type Query {
+  activities(
+    filter: ActivityFilter
+    pagination: PaginationInput
+  ): ActivityConnection!
+
+  activity(id: ID!): Activity
+}
+
+# ── Mutations (Admin only) ──
+extend type Mutation {
+  createActivity(input: CreateActivityInput!): Activity! @auth(requires: ADMIN)
+  updateActivity(id: ID!, input: UpdateActivityInput!): Activity! @auth(requires: ADMIN)
+  deleteActivity(id: ID!): Boolean! @auth(requires: ADMIN)
+}
