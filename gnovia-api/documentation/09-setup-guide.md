@@ -116,10 +116,10 @@ npm run dev
 
 Output:
 ```
-[INFO] 📦 MongoDB connected: cluster.mongodb.net
-[INFO] 🚀 Gnovia API ready at http://localhost:4000/graphql
-[INFO] 🔌 Subscriptions at ws://localhost:4000/graphql
-[INFO] 🏥 Health check at http://localhost:4000/health
+[INFO] MongoDB connected: cluster.mongodb.net
+[INFO] Gnovia API ready at http://localhost:4000/graphql
+[INFO] Subscriptions at ws://localhost:4000/graphql
+[INFO] Health check at http://localhost:4000/health
 ```
 
 The dev server uses `tsx watch` — it automatically restarts on file changes.

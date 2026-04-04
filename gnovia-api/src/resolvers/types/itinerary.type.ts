@@ -1,6 +1,7 @@
 import type { GraphQLContext } from '../../types/context';
 import type { IItineraryDay } from '../../models/ItineraryDay';
 import type { IItineraryActivity } from '../../models/ItineraryActivity';
+import { ItineraryDay } from '../../models';
 
 export const itineraryTypeResolvers = {
   ItineraryDay: {
@@ -22,9 +23,7 @@ export const itineraryTypeResolvers = {
       return context.loaders.activityLoader.load(parent.activity.toString());
     },
 
-    itineraryDay: (parent: IItineraryActivity, _: unknown, context: GraphQLContext) => {
-      // Direct lookup since there's no dedicated loader for single day
-      const { ItineraryDay } = require('../../models');
+    itineraryDay: async (parent: IItineraryActivity) => {
       return ItineraryDay.findById(parent.itineraryDay).lean();
     },
   },

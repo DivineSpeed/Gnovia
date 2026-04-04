@@ -15,9 +15,9 @@ src/schema/typeDefs/
 ├── trip.graphql          # Trip, TripDestination + CRUD
 ├── itinerary.graphql     # ItineraryDay, ItineraryActivity
 ├── risk.graphql          # RiskAlert type
-├── weather.graphql       # WeatherForecast type
+├── weather.graphql       # (Internal cache only — WeatherInfo is in destination.graphql)
 ├── score.graphql         # TravelScore, SmartSuggest
-└── subscription.graphql  # Real-time event types + subscriptions
+└── subscription.graphql  # Subscription definitions
 ```
 
 Files are merged at startup using `@graphql-tools/load-files` and `@graphql-tools/merge`.
@@ -70,6 +70,7 @@ createDestination(...): Destination! @auth(requires: ADMIN)
 | `RiskAlertType` | `HEALTH`, `SAFETY`, `NATURAL` |
 | `SortDirection` | `ASC`, `DESC` |
 | `DestinationSortField` | `NAME`, `BUDGET` |
+| `CountrySortField` | `NAME`, `POPULATION`, `RISK_LEVEL` |
 
 ---
 

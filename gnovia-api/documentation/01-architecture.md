@@ -31,7 +31,7 @@
 │  ┌─────────┐  ┌──────────────┐  ┌────────────────────────┐  │
 │  │  CORS   │  │  JWT Auth     │  │  Query Validation      │  │
 │  │         │  │  Middleware    │  │  • Depth Limit (10)    │  │
-│  │         │  │  (Auth0)      │  │  • Complexity (1000)   │  │
+│  │         │  │  (Auth0)      │  │  • Complexity (20000)  │  │
 │  └─────────┘  └──────────────┘  └────────────────────────┘  │
 │  ┌──────────────────────────────────────────────────────────┐│
 │  │                    GRAPHQL SCHEMA                         ││
@@ -112,7 +112,7 @@
 7. GraphQL context created: { user, dbUser, loaders }
 8. Apollo Server validates query against schema
    - Depth limit check (max 10)
-   - Complexity limit check (max 1000)
+   - Complexity limit check (max 20000)
 9. @auth directive checks user role against required role
 10. Resolvers execute, using DataLoaders for batched DB queries
 11. Response formatted and returned as JSON

@@ -86,20 +86,26 @@ export async function getWeatherForDestination(
   }).lean();
 
   if (cached) {
-    logger.debug(`Weather cache hit for destination ${destinationId}`);
-    return {
-      temperature: (cached.tempMin! + cached.tempMax!) / 2,
-      feelsLike: (cached.tempMin! + cached.tempMax!) / 2,
-      tempMin: cached.tempMin!,
-      tempMax: cached.tempMax!,
-      humidity: cached.humidity!,
-      condition: cached.condition || 'CLOUDS',
-      description: cached.condition?.toLowerCase() || 'unknown',
-      icon: cached.icon || '',
-      windSpeed: cached.windSpeed!,
-      suitability: cached.suitability || 'FAIR',
-      fetchedAt: cached.fetchedAt,
-    };
+    // Guard: old cache records may lack essential fields — treat as miss
+    if (cached.temperature == null || cached.humidity == null) {
+      logger.debug(`Stale cache record for destination ${destinationId}, refetching`);
+      await WeatherData.deleteOne({ _id: cached._id });
+    } else {
+      logger.debug(`Weather cache hit for destination ${destinationId}`);
+      return {
+        temperature: cached.temperature,
+        feelsLike: cached.feelsLike!,
+        tempMin: cached.tempMin!,
+        tempMax: cached.tempMax!,
+        humidity: cached.humidity,
+        condition: cached.condition || 'CLOUDS',
+        description: cached.description || cached.condition?.toLowerCase() || 'unknown',
+        icon: cached.icon || '',
+        windSpeed: cached.windSpeed!,
+        suitability: cached.suitability || 'FAIR',
+        fetchedAt: cached.fetchedAt,
+      };
+    }
   }
 
   // Fetch from OpenWeatherMap
@@ -125,12 +131,15 @@ export async function getWeatherForDestination(
       { destination: destinationId, date: today },
       {
         $set: {
+          temperature: data.main.temp,
+          feelsLike: data.main.feels_like,
           tempMin: data.main.temp_min,
           tempMax: data.main.temp_max,
           humidity: data.main.humidity,
           condition,
+          description: weather.description,
           windSpeed: data.wind.speed,
-          icon: weather.icon,
+          icon: `https://openweathermap.org/img/wn/${weather.icon}@2x.png`,
           suitability,
           fetchedAt: new Date(),
         },

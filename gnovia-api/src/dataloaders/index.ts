@@ -2,8 +2,7 @@ import { createCountryLoader, createCountryByCodeLoader } from './countryLoader'
 import { createDestinationLoader, createDestinationsByCountryLoader } from './destinationLoader';
 import { createActivityLoader, createActivitiesByDestinationLoader } from './activityLoader';
 import { createCategoryLoader } from './categoryLoader';
-import { createUserLoader, createUserByAuth0IdLoader } from './userLoader';
-import { createTripLoader, createTripsByUserLoader } from './tripLoader';
+import { createTripLoader } from './tripLoader';
 import { createTripDestinationLoader, createTripDestinationsByTripLoader } from './tripDestinationLoader';
 import { createItineraryDaysByTripDestLoader, createItineraryActivitiesByDayLoader } from './itineraryLoader';
 
@@ -15,10 +14,7 @@ export interface DataLoaders {
   activityLoader: ReturnType<typeof createActivityLoader>;
   activitiesByDestinationLoader: ReturnType<typeof createActivitiesByDestinationLoader>;
   categoryLoader: ReturnType<typeof createCategoryLoader>;
-  userLoader: ReturnType<typeof createUserLoader>;
-  userByAuth0IdLoader: ReturnType<typeof createUserByAuth0IdLoader>;
   tripLoader: ReturnType<typeof createTripLoader>;
-  tripsByUserLoader: ReturnType<typeof createTripsByUserLoader>;
   tripDestinationLoader: ReturnType<typeof createTripDestinationLoader>;
   tripDestinationsByTripLoader: ReturnType<typeof createTripDestinationsByTripLoader>;
   itineraryDaysByTripDestLoader: ReturnType<typeof createItineraryDaysByTripDestLoader>;
@@ -38,10 +34,7 @@ export function createDataLoaders(): DataLoaders {
     activityLoader: createActivityLoader(),
     activitiesByDestinationLoader: createActivitiesByDestinationLoader(),
     categoryLoader: createCategoryLoader(),
-    userLoader: createUserLoader(),
-    userByAuth0IdLoader: createUserByAuth0IdLoader(),
     tripLoader: createTripLoader(),
-    tripsByUserLoader: createTripsByUserLoader(),
     tripDestinationLoader: createTripDestinationLoader(),
     tripDestinationsByTripLoader: createTripDestinationsByTripLoader(),
     itineraryDaysByTripDestLoader: createItineraryDaysByTripDestLoader(),

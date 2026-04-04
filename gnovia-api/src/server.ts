@@ -5,8 +5,8 @@ import express from 'express';
 import http from 'http';
 import cors from 'cors';
 import { WebSocketServer } from 'ws';
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const { useServer } = require('graphql-ws/use/ws');
+// @ts-expect-error — graphql-ws uses package exports which require moduleResolution 'node16' or 'bundler'. Works at runtime via tsx.
+import { useServer } from 'graphql-ws/use/ws';
 import { connectDB } from './config/db';
 import { env } from './config/env';
 import { logger } from './utils/logger';
@@ -84,7 +84,7 @@ async function startServer() {
         },
       },
     ],
-    formatError: (formattedError, error) => {
+    formatError: (formattedError) => {
       // In production, strip internal error details
       if (env.NODE_ENV === 'production' && !formattedError.extensions?.code) {
         return { message: 'Internal server error', extensions: { code: 'INTERNAL_SERVER_ERROR' } };
@@ -128,14 +128,14 @@ async function startServer() {
 
   // Start listening
   httpServer.listen(env.PORT, () => {
-    logger.info(`🚀 Gnovia API ready at http://localhost:${env.PORT}/graphql`);
-    logger.info(`🔌 Subscriptions at ws://localhost:${env.PORT}/graphql`);
-    logger.info(`🏥 Health check at http://localhost:${env.PORT}/health`);
+    logger.info(`Gnovia API ready at http://localhost:${env.PORT}/graphql`);
+    logger.info(`Subscriptions at ws://localhost:${env.PORT}/graphql`);
+    logger.info(`Health check at http://localhost:${env.PORT}/health`);
   });
 
   // Graceful shutdown
   const shutdown = async () => {
-    logger.info('Shutting down gracefully...');
+    logger.info('Shutting down...');
     await server.stop();
     httpServer.close();
     process.exit(0);

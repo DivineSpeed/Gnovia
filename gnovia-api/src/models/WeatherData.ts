@@ -3,10 +3,13 @@ import { Schema, model, type Document, type Types } from 'mongoose';
 export interface IWeatherData extends Document {
   destination: Types.ObjectId;
   date: Date;
+  temperature?: number;
+  feelsLike?: number;
   tempMin?: number;
   tempMax?: number;
   humidity?: number;
   condition?: 'CLEAR' | 'CLOUDS' | 'RAIN' | 'DRIZZLE' | 'THUNDERSTORM' | 'SNOW' | 'MIST' | 'FOG';
+  description?: string;
   windSpeed?: number;
   icon?: string;
   suitability?: 'GREAT' | 'GOOD' | 'FAIR' | 'POOR';
@@ -17,6 +20,8 @@ const weatherDataSchema = new Schema<IWeatherData>(
   {
     destination: { type: Schema.Types.ObjectId, ref: 'Destination', required: true },
     date: { type: Date, required: true },
+    temperature: { type: Number },
+    feelsLike: { type: Number },
     tempMin: { type: Number },
     tempMax: { type: Number },
     humidity: { type: Number },
@@ -24,6 +29,7 @@ const weatherDataSchema = new Schema<IWeatherData>(
       type: String,
       enum: ['CLEAR', 'CLOUDS', 'RAIN', 'DRIZZLE', 'THUNDERSTORM', 'SNOW', 'MIST', 'FOG'],
     },
+    description: { type: String },
     windSpeed: { type: Number },
     icon: { type: String },
     suitability: {

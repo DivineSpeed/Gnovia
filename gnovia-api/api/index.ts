@@ -3,6 +3,7 @@ import { expressMiddleware } from '@apollo/server/express4';
 import express from 'express';
 import cors from 'cors';
 import { connectDB } from '../src/config/db';
+import { env } from '../src/config/env';
 import { logger } from '../src/utils/logger';
 import type { GraphQLContext } from '../src/types/context';
 import { schema } from '../src/schema';
@@ -42,7 +43,7 @@ async function ensureStarted() {
       createComplexityLimitRule(20000),
     ],
     formatError: (formattedError) => {
-      if (process.env.NODE_ENV === 'production' && !formattedError.extensions?.code) {
+      if (env.NODE_ENV === 'production' && !formattedError.extensions?.code) {
         return { message: 'Internal server error', extensions: { code: 'INTERNAL_SERVER_ERROR' } };
       }
       return formattedError;

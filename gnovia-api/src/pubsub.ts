@@ -9,6 +9,5 @@ export const EVENTS = {
 } as const;
 
 // In-memory PubSub for single-server deployment
-// For scaling to multiple servers, replace with Redis PubSub
 export const pubsub = new PubSub<Record<string, any>>();
 

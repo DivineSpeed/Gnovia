@@ -67,8 +67,7 @@ export const EVENTS = {
 export const pubsub = new PubSub<Record<string, any>>();
 ```
 
-**Current implementation**: In-memory PubSub (suitable for a single-server deployment).  
-**For horizontal scaling**: Replace with Redis PubSub (`graphql-redis-subscriptions`) so events propagate across multiple server instances.
+**Current implementation**: In-memory PubSub (suitable for a single-server deployment).
 
 ---
 

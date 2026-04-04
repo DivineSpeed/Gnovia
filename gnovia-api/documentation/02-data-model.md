@@ -6,11 +6,10 @@
 ┌──────────┐     ┌──────────────┐     ┌──────────────┐
 │  Country │─1:N─│ Destination  │─1:N─│  Activity    │
 │          │     │              │     │              │
-│ name     │     │ name         │     │ name         │
-│ code     │     │ lat, lng     │     │ duration     │
-│ region   │     │ climate      │     │ price        │
-│ riskLevel│     │ avgBudget    │     │ type         │
-│ safetyIdx│     │ bestSeason   │     │              │
+│ name     │     │ lat, lng     │     │ name         │
+│ code     │     │ climate      │     │ duration     │
+│ region   │     │ avgBudget    │     │ estimatedCost│
+│ riskLevel│     │ bestSeason   │     │ type         │
 └──────────┘     └──────┬───────┘     └──────┬───────┘
       │                 │                    │
       │1:N              │                    │N:M
@@ -33,15 +32,15 @@
 │ temp, wind   │ │ overall      │ │              │
 │ condition    │ │ weatherScore │ │ user         │
 │ suitability  │ │ safetyScore  │ │ destination  │
-│ (30min TTL)  │ │ seasonScore  │ └──────────────┘
-└──────────────┘ │ (1hr TTL)    │
+│ (6hr TTL)    │ │ seasonScore  │ └──────────────┘
+└──────────────┘ │              │
                  └──────────────┘
 
 ┌──────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
 │   User   │─1:N─│    Trip      │─1:N─│TripDestina-  │─1:N─│ItineraryDay  │
 │          │     │              │     │  tion        │     │              │
 │ auth0Id  │     │ name         │     │ destination  │     │ dayNumber    │
-│ email    │     │ startDate    │     │ arrivalDate  │     │ title        │
+│ email    │     │ startDate    │     │ arrivalDate  │     │ date         │
 │ role     │     │ endDate      │     │ departureDate│     │ notes        │
 │          │     │ status       │     │ order        │     │              │
 │          │     │ totalBudget  │     │ transportMode│     └──────┬───────┘
@@ -74,9 +73,11 @@
 | `region` | String | Geographic region (e.g., "Europe") |
 | `subregion` | String | Subregion (e.g., "Western Europe") |
 | `riskLevel` | Enum: LOW, MODERATE, HIGH, CRITICAL | Overall risk assessment |
-| `safetyIndex` | Number (0–100) | Numeric safety score |
 | `flagUrl` | String | URL to country flag image |
 | `capital` | String | Capital city name |
+| `languages` | [String] | Spoken languages |
+| `currencies` | [String] | Official currencies |
+| `population` | Number | Country population |
 
 **Indexes**: `{ name: 1 }`, `{ code: 1 }` (both unique)
 
@@ -106,9 +107,9 @@
 | `destination` | ObjectId → Destination | Where this activity is |
 | `categories` | [ObjectId → Category] | Activity categories |
 | `description` | String | What the activity involves |
-| `duration` | Number | Duration in hours |
-| `price` | Number | Price in USD |
-| `currency` | String (default: "USD") | Price currency |
+| `duration` | Number | Duration in minutes |
+| `estimatedCost` | Number | Estimated cost in USD |
+| `rating` | Number (0–5) | Activity rating |
 | `type` | Enum: OUTDOOR, INDOOR, BOTH | Activity type |
 | `imageUrl` | String | Activity image |
 
@@ -161,7 +162,7 @@
 #### Trip
 | Field | Type | Description |
 |---|---|---|
-| `user` | ObjectId → User | Trip owner |
+| `user` | String (Auth0 sub) | Trip owner (Auth0 subject claim) |
 | `name` | String (required) | Trip title |
 | `startDate` | Date (required) | Trip start |
 | `endDate` | Date (required) | Trip end |
@@ -185,8 +186,8 @@
 | Field | Type | Description |
 |---|---|---|
 | `tripDestination` | ObjectId → TripDestination | Parent destination |
+| `date` | Date (required) | Calendar date for this day |
 | `dayNumber` | Number (required) | Day ordering |
-| `title` | String | Day title (e.g., "Museum Day") |
 | `notes` | String | Day-level notes |
 
 #### ItineraryActivity
@@ -208,16 +209,19 @@
 |---|---|---|
 | `destination` | ObjectId → Destination | Which destination |
 | `date` | Date | Weather date |
+| `temperature` | Number | Current temperature (°C) |
+| `feelsLike` | Number | Feels-like temperature (°C) |
 | `tempMin` | Number | Minimum temperature (°C) |
 | `tempMax` | Number | Maximum temperature (°C) |
 | `humidity` | Number | Humidity percentage |
 | `condition` | Enum: CLEAR, CLOUDS, RAIN, etc. | Weather condition |
+| `description` | String | Human-readable weather description |
 | `windSpeed` | Number | Wind speed (m/s) |
-| `icon` | String | OpenWeatherMap icon code |
+| `icon` | String | Full OpenWeatherMap icon URL |
 | `suitability` | Enum: GREAT, GOOD, FAIR, POOR | Computed suitability |
 | `fetchedAt` | Date | When data was fetched |
 
-**TTL**: Cached entries expire after 30 minutes via `fetchedAt` index.
+**TTL**: App-level cache check expires after 30 minutes (`fetchedAt`). MongoDB TTL index auto-deletes documents after 6 hours as a cleanup backstop.
 
 #### TravelScore (Cache)
 | Field | Type | Description |

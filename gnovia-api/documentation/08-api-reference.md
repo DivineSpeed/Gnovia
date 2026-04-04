@@ -19,7 +19,6 @@ query {
         code
         region
         riskLevel
-        safetyIndex
         flagUrl
       }
     }
@@ -122,12 +121,11 @@ query {
     country {
       name
       riskLevel
-      safetyIndex
     }
     activities {
       name
       duration
-      price
+      estimatedCost
       type
       categories { name icon }
     }
@@ -172,8 +170,7 @@ query {
         name
         description
         duration
-        price
-        currency
+        estimatedCost
         type
         imageUrl
         destination { name }
@@ -313,11 +310,11 @@ mutation {
 mutation {
   addItineraryDay(
     tripDestinationId: "trip_dest_id"
-    input: { dayNumber: 1, title: "Arrival Day", notes: "Settle in, explore nearby" }
+    input: { date: "2026-06-01", dayNumber: 1, notes: "Settle in, explore nearby" }
   ) {
     id
     dayNumber
-    title
+    date
   }
 }
 
@@ -360,10 +357,10 @@ query {
       transportMode
       days {
         dayNumber
-        title
+        date
         notes
         activities {
-          activity { name duration price }
+          activity { name duration estimatedCost }
           startTime
           endTime
           status

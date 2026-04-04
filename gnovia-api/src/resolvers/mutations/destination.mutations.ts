@@ -1,5 +1,5 @@
 import { Destination, Country } from '../../models';
-import { NotFoundError, ValidationError } from '../../utils/errors';
+import { NotFoundError } from '../../utils/errors';
 
 export const destinationMutations = {
   Mutation: {

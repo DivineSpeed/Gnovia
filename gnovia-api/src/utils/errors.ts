@@ -5,8 +5,7 @@ type ErrorCode =
   | 'UNAUTHENTICATED'
   | 'FORBIDDEN'
   | 'NOT_FOUND'
-  | 'INTERNAL_SERVER_ERROR'
-  | 'CONFLICT';
+  | 'INTERNAL_SERVER_ERROR';
 
 export class AppError extends GraphQLError {
   constructor(message: string, code: ErrorCode, extensions?: Record<string, unknown>) {
@@ -45,11 +44,5 @@ export class AuthenticationError extends AppError {
 export class ForbiddenError extends AppError {
   constructor(message = 'You do not have permission to perform this action') {
     super(message, 'FORBIDDEN');
-  }
-}
-
-export class ConflictError extends AppError {
-  constructor(message: string) {
-    super(message, 'CONFLICT');
   }
 }

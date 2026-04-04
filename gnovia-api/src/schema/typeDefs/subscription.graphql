@@ -1,22 +1,3 @@
-# ── Subscription Event Types ──
-
-type TripAlertEvent {
-  tripId: ID!
-  type: String!
-  message: String!
-  severity: RiskLevel!
-  affectedDestination: Destination
-  createdAt: DateTime!
-}
-
-type GlobalFeedEvent {
-  action: String!
-  entityType: String!
-  entityId: ID!
-  message: String!
-  createdAt: DateTime!
-}
-
 # ── Subscription Definitions ──
 
 extend type Subscription {

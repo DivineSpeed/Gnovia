@@ -48,11 +48,15 @@ export function createDataLoaders() {
 | Loader | Batches | Used By |
 |---|---|---|
 | `countryLoader` | Country by `_id` | Destination.country |
+| `countryByCodeLoader` | Country by `code` | Country queries |
+| `destinationLoader` | Destination by `_id` | TripDestination.destination |
+| `destinationsByCountryLoader` | Destinations by `country` | Country.destinations |
 | `activitiesByDestinationLoader` | Activities by `destination` | Destination.activities |
-| `categoriesByActivityLoader` | Categories by activity | Activity.categories |
+| `categoryLoader` | Category by `_id` | Activity.categories |
 | `preferenceByUserLoader` | UserPreference by `user` | User.preferences |
 | `favoritesByUserLoader` | FavoriteDestinations by `user` | User.favorites |
-| `tripsByUserLoader` | Trips by `user` | Trip list queries |
+| `tripLoader` | Trip by `_id` | Trip queries |
+| `tripDestinationLoader` | TripDestination by `_id` | ItineraryDay.tripDestination |
 | `tripDestinationsByTripLoader` | TripDestinations by `trip` | Trip.destinations |
 | `itineraryDaysByTripDestLoader` | ItineraryDays by `tripDestination` | TripDestination.days |
 | `itineraryActivitiesByDayLoader` | ItineraryActivities by `itineraryDay` | ItineraryDay.activities |
@@ -88,11 +92,8 @@ WeatherData and TravelScore collections use TTL indexes for automatic cache inva
 ```typescript
 // WeatherData model
 fetchedAt: { type: Date, default: Date.now }
-// TTL index: documents automatically deleted after 30 minutes
-
-// TravelScore model
-computedAt: { type: Date, default: Date.now }
-// Service checks: is computedAt within last 1 hour?
+// App-level cache: re-fetch if fetchedAt > 30 minutes ago
+// MongoDB TTL index: auto-delete documents after 6 hours as cleanup backstop
 ```
 
 ---
@@ -157,7 +158,7 @@ Assigns a cost to each field and rejects queries that exceed the budget:
 import { createComplexityLimitRule } from 'graphql-validation-complexity';
 
 validationRules: [
-  createComplexityLimitRule(1000),  // Max complexity score
+  createComplexityLimitRule(20000),  // Max complexity score
 ]
 ```
 
@@ -172,7 +173,7 @@ validationRules: [
 │ ✅ Step 1: Parse GraphQL syntax              │
 │ ✅ Step 2: Validate against schema           │
 │ ✅ Step 3: Check depth ≤ 10                  │
-│ ✅ Step 4: Check complexity ≤ 1000           │
+│ ✅ Step 4: Check complexity ≤ 20000          │
 │ ✅ Step 5: Check @auth directive             │
 │ ✅ Step 6: Execute resolvers                 │
 └──────────────────────────────────────────────┘
