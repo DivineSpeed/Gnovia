@@ -238,7 +238,7 @@ This means each page's JavaScript is only downloaded when the user navigates to 
 | `/destination/:id` | Destination | Public | Single destination detail page |
 | `/trips` | Trips | USER | User's trip list + create trip |
 | `/trip/:id` | TripDetail | USER | Trip itinerary builder |
-| `/suggest` | Suggest | USER | Smart AI suggestions |
+| `/suggest` | Suggest | USER | Smart suggestions |
 | `/profile` | Profile | USER | User settings, preferences, favorites |
 | `/admin` | AdminDashboard | ADMIN | Admin CRUD tables (double-guarded: ProtectedRoute + AdminRoute) |
 

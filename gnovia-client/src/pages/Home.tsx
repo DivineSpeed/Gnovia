@@ -85,7 +85,7 @@ function HomePage() {
                 styles={{ root: { textTransform: 'none', fontWeight: 500, letterSpacing: '0.02em' } }}
                 className="badge-glow"
               >
-                ✨ AI-Powered Travel Planning
+                ✨ Smart Travel Planning
               </Badge>
 
               <Title order={1} fz={{ base: 40, sm: 52, md: 64 }} fw={900} lh={1.05}>
@@ -96,7 +96,7 @@ function HomePage() {
               </Title>
 
               <Text size="lg" c="dimmed" lh={1.7} maw={440}>
-                Real-time weather, smart scoring, and personalized AI
+                Real-time weather, smart scoring, and personalized
                 recommendations — plan your perfect trip with Gnovia.
               </Text>
 
@@ -203,7 +203,7 @@ function HomePage() {
             {
               icon: IconSparkles,
               title: 'Smart Suggestions',
-              description: 'AI-powered recommendations based on your travel style, budget, and climate preferences.',
+              description: 'Recommendations based on your budget, climate preferences, and current conditions.',
               gradient: { from: '#ffc107', to: '#ff8f00' },
             },
           ].map((feature) => (

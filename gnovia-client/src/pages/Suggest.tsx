@@ -116,7 +116,7 @@ function SuggestPage() {
         </Box>
         <Stack gap={4}>
           <Text size="sm" fw={600} c="brand" tt="uppercase" style={{ letterSpacing: '0.1em' }}>
-            AI-Powered
+            Personalized
           </Text>
           <Title order={1} fz={{ base: 28, sm: 36 }} fw={800}>
             Smart Suggestions

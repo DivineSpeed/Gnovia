@@ -95,7 +95,7 @@ createDestination(...): Destination! @auth(requires: ADMIN)
 | `me` | none | `User!` | Current authenticated user |
 | `myTrips` | `filter`, `pagination` | `TripConnection!` | User's trips |
 | `trip(id)` | `id: ID!` | `Trip` | Get specific trip (ownership verified) |
-| `smartSuggest` | `input: SmartSuggestInput` | `SmartSuggestResult!` | AI-powered destination suggestions |
+| `smartSuggest` | `input: SmartSuggestInput` | `SmartSuggestResult!` | Personalized destination suggestions |
 
 ---
 
