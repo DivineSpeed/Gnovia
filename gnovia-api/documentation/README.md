@@ -1,6 +1,6 @@
 # Gnovia API — Backend Documentation
 
-> **Gnovia** is an intelligent travel planning platform built as a GraphQL API. It integrates real-time weather data, risk assessment, and a machine learning-inspired scoring algorithm to help travellers make data-driven decisions about their destinations.
+> **Gnovia** is an intelligent travel planning platform built as a GraphQL API. It integrates real-time weather data, risk assessment, and a weighted scoring algorithm to help travellers make data-driven decisions about their destinations.
 
 ---
 
@@ -17,6 +17,7 @@
 | 7 | [07-performance.md](./07-performance.md) | DataLoaders, caching strategy, pagination, and query security |
 | 8 | [08-api-reference.md](./08-api-reference.md) | Practical query/mutation examples for every endpoint |
 | 9 | [09-setup-guide.md](./09-setup-guide.md) | How to install, configure, seed, and run the project |
+| 11 | [11-frontend-architecture.md](./11-frontend-architecture.md) | Structure of the React web app |
 
 ---
 
