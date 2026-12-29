@@ -100,9 +100,9 @@ npm run seed
 ```
 
 This populates the database with:
-- **~250 countries** from REST Countries API (with flags, regions, codes)
-- **30 curated destinations** with descriptions, photos, coordinates, budgets
-- **100+ activities** across all destinations
+- **250 countries** with flags, regions and codes (dataset from the REST Countries project)
+- **29 curated destinations** with descriptions, photos, coordinates, budgets
+- **68 activities** across all destinations
 - **8 categories** (Adventure, Culture, Food, History, Nature, Nightlife, Shopping, Wellness)
 - **Risk alerts** for select countries/destinations
 

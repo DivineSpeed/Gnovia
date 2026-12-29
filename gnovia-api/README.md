@@ -58,8 +58,8 @@ src/
 ## Seed Data
 
 The seed pipeline (`npm run seed`) populates:
-- **~195 countries** from REST Countries API
-- **30 destinations** across all continents
+- **250 countries** (dataset from the REST Countries project)
+- **29 destinations** across all continents
 - **8 categories** (Adventure, Culture, Food, etc.)
-- **38 activities** with real costs and ratings
+- **68 activities** with real costs and ratings
 - **8 risk alerts** with varying severity levels
