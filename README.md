@@ -4,6 +4,8 @@
 
 <p align="center"><strong>A travel planner that tells you where to go right now, by combining live weather, safety, season and budget into one score.</strong></p>
 
+<p align="center"><a href="https://gnovia-beta.vercel.app/"><strong>Open the live site</strong></a></p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/GraphQL-Apollo_Server_4-E10098?logo=graphql&logoColor=white" alt="GraphQL">
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
@@ -13,7 +15,7 @@
   <img src="https://img.shields.io/badge/Mantine-9-339AF0?logo=mantine&logoColor=white" alt="Mantine">
 </p>
 
-![How the travel score is calculated: weather 30%, safety 25%, season 25%, budget 20%](docs/images/travel-score.svg)
+![Gnovia home page with the destinations on a 3D globe](docs/images/home.jpg)
 
 ## Highlights
 
@@ -22,6 +24,18 @@
 - **Trip planner:** build a trip with several destinations, then plan each day activity by activity.
 - **3D globe:** explore the destinations on an interactive globe.
 - **Admin area:** manage destinations and activities.
+
+## The travel score
+
+![How the travel score is calculated: weather 30%, safety 25%, season 25%, budget 20%](docs/images/travel-score.svg)
+
+Each destination page shows the live weather and the detail behind the score:
+
+![Bangkok page: 27 degrees, clear sky and a travel score of 95 out of 100](docs/images/destination.jpg)
+
+| Explore all destinations | Featured on the home page |
+|---|---|
+| ![Explore page with Paris, Barcelona and Rome](docs/images/explore.jpg) | ![Featured destinations: Bangkok, Cairo and Queenstown](docs/images/featured.jpg) |
 
 ## Architecture
 
